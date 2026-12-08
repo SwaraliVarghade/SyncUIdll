@@ -367,10 +367,6 @@ namespace SyncUI.SyncView
                 {
                     _syncService.IsGDrive = value;
                     OnPropertyChanged();
-                    if (value)
-                    {
-                        IsLocal = false;
-                    }
                 }
             }
         }
