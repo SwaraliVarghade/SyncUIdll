@@ -116,38 +116,38 @@ namespace SyncUI.SyncView
         public string FileName
         {
             get => _syncService.FileName;
-            set { _syncService.FileName = value; OnPropertyChanged(); }
+            set { _syncService.FileName = value; OnPropertyChanged(nameof(FileName)); }
         }
 
         public string DBHost
         {
             get => _syncService.DBHost;
-            set { _syncService.DBHost = value; OnPropertyChanged(); }
+            set { _syncService.DBHost = value; OnPropertyChanged(nameof(DBHost)); }
         }
         public string DBPort
         {
             get => _syncService.DBPort;
-            set { _syncService.DBPort = value; OnPropertyChanged(); }
+            set { _syncService.DBPort = value; OnPropertyChanged(nameof(DBPort)); }
         }
         public string DBUsername
         {
             get => _syncService.DBUsername;
-            set { _syncService.DBUsername = value; OnPropertyChanged(); }
+            set { _syncService.DBUsername = value; OnPropertyChanged(nameof(DBUsername)); }
         }
         public string DBPassword
         {
             get => _syncService.DBPassword;
-            set { _syncService.DBPassword = value; OnPropertyChanged(); }
+            set { _syncService.DBPassword = value; OnPropertyChanged(nameof(DBPassword)); }
         }
         public string DBStoreCode
         {
             get => _syncService.DBStoreCode;
-            set { _syncService.DBStoreCode = value; OnPropertyChanged(); }
+            set { _syncService.DBStoreCode = value; OnPropertyChanged(nameof(DBStoreCode)); }
         }
         public string DBCustomFeild
         {
             get => _syncService.DBCustomFeild;
-            set { _syncService.DBCustomFeild = value; OnPropertyChanged(); }
+            set { _syncService.DBCustomFeild = value; OnPropertyChanged(nameof(DBCustomFeild)); }
         }
 
 
@@ -155,7 +155,7 @@ namespace SyncUI.SyncView
         public bool IsApiKeyEnabled
         {
             get => _isApiKeyEnabled;
-            set { _isApiKeyEnabled = value; OnPropertyChanged(); }
+            set { _isApiKeyEnabled = value; OnPropertyChanged(nameof(IsApiKeyEnabled)); }
         }
 
         public bool IsVerifyButtonEnabled
@@ -164,7 +164,7 @@ namespace SyncUI.SyncView
             set
             {
                 _syncService.IsVerifyButtonEnabled = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsVerifyButtonEnabled));
             }
         }
 
@@ -747,8 +747,7 @@ namespace SyncUI.SyncView
 
         private void StartDataSync(string apikey)
         {
-            Debug.WriteLine("Selected Merchant Id => " + SelectedMerchantId);
-            Debug.WriteLine("Selected Store => " + SelectedStore);
+            _notification.ShowInfoLog($"Selected Merchant Id => {SelectedMerchantId} Selected Store => {SelectedStore}", this.GetType());
             _syncService.DataSync(apikey, SelectedMerchantId, SelectedStore);
         }
 
@@ -761,7 +760,7 @@ namespace SyncUI.SyncView
 
             if (result == MessageBoxResult.Yes)
             {
-                Debug.WriteLine($"Deleting {apikey} Api key button clicked ");
+                _notification.ShowInfoLog($"Deleting {apikey} Api key button clicked ", this.GetType());
                 _syncService.RemoveApiKey(apikey);
             }
         }
