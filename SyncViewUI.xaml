@@ -604,6 +604,7 @@
 
                         <TextBox Grid.Row="1"
                                  Text="{Binding DBHost}"
+                                         FontSize="{StaticResource BodySmall}"
                              BorderBrush="#424242"
                             Background="Transparent"
                              Foreground="White"
@@ -618,6 +619,7 @@
 
                         <TextBox Grid.Row="2"
                                  Text="{Binding DBPort}"
+                                 FontSize="{StaticResource BodySmall}"
                          BorderBrush="#424242"    
                          Background="Transparent"
                          Foreground="White"
@@ -632,6 +634,7 @@
 
                         <TextBox Grid.Row="3"
                                  Text="{Binding DBUsername}"
+                                 FontSize="{StaticResource BodySmall}"
                          BorderBrush="#424242"    
                          Background="Transparent"
                          Foreground="White"
@@ -646,6 +649,7 @@
 
                         <TextBox Grid.Row="4"
                                  Text="{Binding DBPassword}"
+                                 FontSize="{StaticResource BodySmall}"
                          BorderBrush="#424242"    
                          Background="Transparent"
                          Foreground="White"
@@ -808,7 +812,7 @@
                             Width="80"
                             Height="30"
                                 HorizontalAlignment="Right"
-                            Command="{Binding ShowMsg}">
+                                Command="{Binding TestConnection}">
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource BlueButton}">
                                     <Setter Property="Visibility" Value="Collapsed"/>
