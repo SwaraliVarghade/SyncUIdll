@@ -151,6 +151,41 @@ namespace SyncUI.SyncView
             set { _syncService.DBCustomFeild = value; OnPropertyChanged(nameof(DBCustomFeild)); }
         }
 
+        public string AuthUrl
+        {
+            get => _syncService.AuthUrl;
+            set { _syncService.AuthUrl = value; OnPropertyChanged(nameof(AuthUrl)); }
+        }
+
+        public string WebUserName
+        {
+            get => _syncService.WebUserName;
+            set { _syncService.WebUserName = value; OnPropertyChanged(nameof(WebUserName)); }
+        }
+
+        public string WebPassword
+        {
+            get => _syncService.WebPassword;
+            set { _syncService.WebPassword = value; OnPropertyChanged(nameof(WebPassword)); }
+        }
+
+        public string WebStoreCode
+        {
+            get => _syncService.WebStoreCode;
+            set { _syncService.WebStoreCode = value; OnPropertyChanged(nameof(WebStoreCode)); }
+        }
+
+        public string WebServiceURL
+        {
+            get => _syncService.WebServiceURL;
+            set { _syncService.WebServiceURL = value; OnPropertyChanged(nameof(WebServiceURL)); }
+        }
+
+        public string WebCustomFeild
+        {
+            get => _syncService.WebCustomFeild;
+            set { _syncService.WebCustomFeild = value; OnPropertyChanged(nameof(WebCustomFeild)); }
+        }
 
         private bool _isApiKeyEnabled = false;
         public bool IsApiKeyEnabled
@@ -613,6 +648,30 @@ namespace SyncUI.SyncView
                 if (args.PropertyName == nameof(SyncService.DBCustomFeild))
                 {
                     OnPropertyChanged(nameof(DBCustomFeild));
+                }
+                if (args.PropertyName == nameof(SyncService.AuthUrl))
+                {
+                    OnPropertyChanged(nameof(AuthUrl));
+                }
+                if (args.PropertyName == nameof(SyncService.WebServiceURL))
+                {
+                    OnPropertyChanged(nameof(WebServiceURL));
+                }
+                if (args.PropertyName == nameof(SyncService.WebCustomFeild))
+                {
+                    OnPropertyChanged(nameof(WebCustomFeild));
+                }
+                if (args.PropertyName == nameof(SyncService.WebUserName))
+                {
+                    OnPropertyChanged(nameof(WebUserName));
+                }
+                if (args.PropertyName == nameof(SyncService.WebPassword))
+                {
+                    OnPropertyChanged(nameof(WebPassword));
+                }
+                if (args.PropertyName == nameof(SyncService.WebStoreCode))
+                {
+                    OnPropertyChanged(nameof(WebStoreCode));
                 }
             };
 

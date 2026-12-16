@@ -663,9 +663,11 @@
 
                         <TextBox Grid.Row="5"
                                  Text="{Binding DBStoreCode}"
-                         BorderBrush="#424242"    
-                         Background="Transparent"
-                         Foreground="White"
+                                 BorderBrush="#424242"    
+                                 Background="Transparent"
+                                 FontFamily="{StaticResource PrimaryFont}"
+                                FontSize="{StaticResource BodySmall}"
+                                Foreground="{StaticResource PrimaryTextColor}"
                          Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
 
                         <TextBlock Grid.Row="6"
@@ -677,9 +679,11 @@
 
                         <TextBox Grid.Row="6"
                                  Text="{Binding DBCustomFeild}"
-                         BorderBrush="#424242"    
-                         Background="Transparent"
-                         Foreground="White"
+                                 BorderBrush="#424242"    
+                                 Background="Transparent"
+                                FontFamily="{StaticResource PrimaryFont}"
+                                FontSize="{StaticResource BodySmall}"
+                                Foreground="{StaticResource PrimaryTextColor}"
                          Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
 
                     </Grid>
@@ -694,6 +698,9 @@
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsChecked, ElementName=WebServiceRadioButton}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsWebServiceChecked}" Value="True">
                                     <Setter Property="Visibility" Value="Visible"/>
                                 </DataTrigger>
                             </Style.Triggers>
@@ -729,8 +736,10 @@
 
                         <TextBox Grid.Row="1"
                              BorderBrush="#424242"
+                             Text="{Binding AuthUrl, UpdateSourceTrigger=PropertyChanged}"
                              Background="Transparent"
                              Foreground="White"
+                                 
                              Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
 
                         <TextBlock Grid.Row="2"
@@ -744,6 +753,7 @@
                              BorderBrush="#424242"    
                              Background="Transparent"
                              Foreground="White"
+                             Text="{Binding WebUserName, UpdateSourceTrigger=PropertyChanged}"
                              Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
 
                         <TextBlock Grid.Row="3"
@@ -754,6 +764,7 @@
                             VerticalAlignment="Center"/>
 
                         <TextBox Grid.Row="3"
+                                 Text="{Binding WebPassword, UpdateSourceTrigger=PropertyChanged}"
                              BorderBrush="#424242"    
                              Background="Transparent"
                              Foreground="White"
@@ -767,9 +778,12 @@
                                VerticalAlignment="Center"/>
 
                         <TextBox Grid.Row="4"
+                                 Text="{Binding WebStoreCode, UpdateSourceTrigger=PropertyChanged}"
                              BorderBrush="#424242"    
                              Background="Transparent"
-                             Foreground="White"
+                                FontFamily="{StaticResource PrimaryFont}"
+                                FontSize="{StaticResource BodySmall}"
+                                Foreground="{StaticResource PrimaryTextColor}"
                              Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
                         <TextBlock Grid.Row="5"
                            Foreground="{StaticResource PrimaryTextColor}"
@@ -779,9 +793,12 @@
                            VerticalAlignment="Center"/>
 
                         <TextBox Grid.Row="5"
+                                 Text="{Binding WebServiceURL, UpdateSourceTrigger=PropertyChanged}"
+                                 Foreground="{StaticResource PrimaryTextColor}"
+                                FontFamily="{StaticResource PrimaryFont}"
+                                FontSize="{StaticResource BodySmall}"
                              BorderBrush="#424242"    
                              Background="Transparent"
-                             Foreground="White"
                              Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
 
                         <TextBlock Grid.Row="6"
@@ -792,9 +809,11 @@
                            VerticalAlignment="Center"/>
 
                         <TextBox Grid.Row="6"
+                                 Text="{Binding WebCustomFeild, UpdateSourceTrigger=PropertyChanged}"
+                                 
                              BorderBrush="#424242"    
                              Background="Transparent"
-                             Foreground="White"
+                             Foreground="{StaticResource PrimaryTextColor}"
                              Height="25" Grid.ColumnSpan="2" Margin="125,4,0,4"/>
                     </Grid>
                 </Border>
