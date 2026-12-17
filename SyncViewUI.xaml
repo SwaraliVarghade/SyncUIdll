@@ -408,9 +408,6 @@
                                             <DataTrigger Binding="{Binding DataUploadType}" Value="Webservice">
                                                 <Setter Property="IsChecked" Value="True"/>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding DataUploadType}" Value="Server">
-                                                <Setter Property="IsChecked" Value="True"/>
-                                            </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </RadioButton.Style>
